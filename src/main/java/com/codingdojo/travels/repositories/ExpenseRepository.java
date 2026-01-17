@@ -1,3 +1,4 @@
+// Migrated to Java 17 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.codingdojo.travels.repositories;
 
 import java.util.List;

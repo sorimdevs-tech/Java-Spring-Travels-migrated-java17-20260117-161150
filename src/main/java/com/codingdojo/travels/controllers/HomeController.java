@@ -1,8 +1,9 @@
+// Migrated to Java 17 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.codingdojo.travels.controllers;
 
 import java.util.List;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -43,6 +44,8 @@ public class HomeController {
 	
 	@GetMapping("/edit/{id}")
 	public String editExpense(@PathVariable Long id, Model model) {
+        Objects.requireNonNull(model, "model cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
 		Expense expense = expenseService.getExpense(id);
 		model.addAttribute(expense);
 		return "edit.jsp";

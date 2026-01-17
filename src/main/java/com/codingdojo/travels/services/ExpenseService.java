@@ -1,3 +1,4 @@
+// Migrated to Java 17 // TODO: Consider extracting as named constant by Java Migration Accelerator
 package com.codingdojo.travels.services;
 
 import java.util.List;
@@ -24,6 +25,7 @@ public class ExpenseService {
     
     // creates an expense
     public void createExpense(Expense expense) {
+        Objects.requireNonNull(expense, "expense cannot be null");
         expenseRepo.save(expense);
     }
     
@@ -34,6 +36,7 @@ public class ExpenseService {
 
     // deletes an expense
     public void deleteExpense(Long id) {
+        Objects.requireNonNull(id, "id cannot be null");
         expenseRepo.deleteById(id);
         return;
     }
